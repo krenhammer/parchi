@@ -1,6 +1,6 @@
 {
   "name": "parchi-extension",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Warm-paper browser automation extension with configurable LLM providers",
   "private": true,
   "type": "module",
@@ -81,6 +81,8 @@
     "@ai-sdk/openai-compatible": "2.0.16",
     "@auth/core": "0.37.4",
     "@convex-dev/auth": "0.0.90",
+    "@ricky0123/vad-web": "^0.0.30",
+    "@vowel.to/client": "^0.1.2-beta.564",
     "ai": "6.0.42",
     "convex": "1.31.7",
     "stripe": "18.5.0",

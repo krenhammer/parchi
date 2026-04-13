@@ -2,11 +2,22 @@ import { createMessage } from '../../../ai/messages/schema.js';
 import { extractThinking } from '../../../ai/messages/utils.js';
 import { SidePanelUI } from '../core/panel-ui.js';
 import type { UsagePayload } from '../types/panel-types.js';
+import { notifyVowel } from '../vowel/index.js';
 import { renderNewAssistantMessage } from './chat-assistant-new.js';
 import { renderStreamedContainer } from './chat-assistant-streamed.js';
 import { MAX_DISPLAY_HISTORY } from './chat-utils.js';
 
 const sidePanelProto = SidePanelUI.prototype as SidePanelUI & Record<string, unknown>;
+
+const MAX_NOTIFY_LENGTH = 5000;
+
+function notifyVowelIfActive(content: string): void {
+  if (!content || content.trim().length === 0) return;
+  const trimmed = content.trim();
+  const snippet = trimmed.length > MAX_NOTIFY_LENGTH ? trimmed.slice(0, MAX_NOTIFY_LENGTH) + '…' : trimmed;
+  const prompt = `Parchi's AI responded:\n${snippet}`;
+  void notifyVowel(prompt);
+}
 
 sidePanelProto.displayAssistantMessage = function displayAssistantMessage(
   content: string,
@@ -65,6 +76,7 @@ sidePanelProto.displayAssistantMessage = function displayAssistantMessage(
       showThinking,
       buildReportImagesHtml,
     });
+    notifyVowelIfActive(content);
     return;
   }
 
@@ -75,6 +87,7 @@ sidePanelProto.displayAssistantMessage = function displayAssistantMessage(
     showThinking,
     buildReportImagesHtml,
   });
+  notifyVowelIfActive(content);
 };
 
 function processUsage(

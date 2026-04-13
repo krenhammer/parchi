@@ -37,6 +37,8 @@ export const init = async function init(this: SidePanelUI & Record<string, unkno
     this.fetchAvailableModels();
     this.updateChatEmptyState?.();
     this.initMascotBubble?.();
+    // Initialize vowel voice assistant integration
+    this.initVowelComposer?.();
     // Prune old traces (>7 days) in background — fire and forget
     pruneOldTraces().catch(() => {});
   } catch (error) {

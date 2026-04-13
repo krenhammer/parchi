@@ -1,0 +1,537 @@
+/**
+ * Vowel Voice Button Styles
+ *
+ * Custom styles for the vowel voice assistant integration.
+ * The button uses a speaking person icon and sits to the right
+ * of the send button in the composer toolbar.
+ */
+
+/* ==========================================================================
+   Vowel Voice Button
+   ========================================================================== */
+
+.vowel-voice-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color, #e0e0e0);
+  background: var(--bg-secondary, #f5f5f5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.vowel-voice-button:hover {
+  background: var(--bg-tertiary, #e8e8e8);
+}
+
+.vowel-voice-button:active {
+  transform: scale(0.95);
+}
+
+.vowel-voice-button:focus-visible {
+  outline: 2px solid var(--primary-color, #4a90d9);
+  outline-offset: 2px;
+}
+
+/* Icon styling */
+.vowel-voice-button svg {
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary, #666);
+  transition: color 0.2s ease;
+}
+
+/* ==========================================================================
+   State Variants
+   ========================================================================== */
+
+/* State: Idle (default) */
+.vowel-voice-button.idle {
+  border-color: var(--border-color, #e0e0e0);
+}
+
+.vowel-voice-button.idle svg {
+  color: var(--text-secondary, #666);
+}
+
+/* State: Connecting (pulsing animation) */
+.vowel-voice-button.connecting {
+  border-color: var(--warning-color, #f0ad4e);
+  animation: vowel-pulse 1.5s ease-in-out infinite;
+}
+
+.vowel-voice-button.connecting svg {
+  color: var(--warning-color, #f0ad4e);
+}
+
+@keyframes vowel-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(240, 173, 78, 0.4);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 8px rgba(240, 173, 78, 0);
+  }
+}
+
+/* State: Listening (user speaking - green) */
+.vowel-voice-button.listening {
+  border-color: var(--success-color, #5cb85c);
+  background: rgba(92, 184, 92, 0.1);
+}
+
+.vowel-voice-button.listening svg {
+  color: var(--success-color, #5cb85c);
+}
+
+/* State: AI Thinking (amber pulsing) */
+.vowel-voice-button.thinking {
+  border-color: var(--warning-color, #f0ad4e);
+  background: rgba(240, 173, 78, 0.08);
+  animation: vowel-thinking 2s ease-in-out infinite;
+}
+
+.vowel-voice-button.thinking svg {
+  color: var(--warning-color, #f0ad4e);
+}
+
+@keyframes vowel-thinking {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* State: Tool Executing (orange pulsing) */
+.vowel-voice-button.tool-executing {
+  border-color: #e8873a;
+  background: rgba(232, 135, 58, 0.1);
+  animation: vowel-tool-exec 1.2s ease-in-out infinite;
+}
+
+.vowel-voice-button.tool-executing svg {
+  color: #e8873a;
+}
+
+@keyframes vowel-tool-exec {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(232, 135, 58, 0.4);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 6px rgba(232, 135, 58, 0);
+  }
+}
+
+/* State: Speaking (AI responding - blue) */
+.vowel-voice-button.speaking {
+  border-color: var(--primary-color, #4a90d9);
+  background: rgba(74, 144, 217, 0.1);
+}
+
+.vowel-voice-button.speaking svg {
+  color: var(--primary-color, #4a90d9);
+}
+
+/* State: Active (connected, waiting - subtle highlight) */
+.vowel-voice-button.active {
+  border-color: var(--primary-color, #4a90d9);
+  background: rgba(74, 144, 217, 0.05);
+}
+
+.vowel-voice-button.active svg {
+  color: var(--primary-color, #4a90d9);
+}
+
+/* State: Error */
+.vowel-voice-button.error {
+  border-color: var(--error-color, #d9534f);
+  background: rgba(217, 83, 79, 0.1);
+  animation: vowel-shake 0.5s ease-in-out;
+}
+
+.vowel-voice-button.error svg {
+  color: var(--error-color, #d9534f);
+}
+
+@keyframes vowel-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* ==========================================================================
+   Status Indicator Dot
+   ========================================================================== */
+
+.vowel-status-indicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-color, #5cb85c);
+  display: none;
+  border: 1px solid var(--bg-primary, #fff);
+}
+
+/* Show indicator when active/listening/speaking/thinking/tool-executing */
+.vowel-voice-button.active .vowel-status-indicator,
+.vowel-voice-button.listening .vowel-status-indicator,
+.vowel-voice-button.thinking .vowel-status-indicator,
+.vowel-voice-button.tool-executing .vowel-status-indicator,
+.vowel-voice-button.speaking .vowel-status-indicator {
+  display: block;
+}
+
+/* Thinking state gets a slow-pulse indicator */
+.vowel-voice-button.thinking .vowel-status-indicator {
+  background: var(--warning-color, #f0ad4e);
+  animation: status-blink 2s ease-in-out infinite;
+}
+
+/* Tool executing gets a faster orange indicator */
+.vowel-voice-button.tool-executing .vowel-status-indicator {
+  background: #e8873a;
+  animation: status-blink 1s ease-in-out infinite;
+}
+
+/* Speaking state gets a pulsing indicator */
+.vowel-voice-button.speaking .vowel-status-indicator {
+  animation: status-blink 1s ease-in-out infinite;
+}
+
+@keyframes status-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ==========================================================================
+   Dark Theme Adjustments
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  .vowel-voice-button {
+    border-color: var(--border-color, #444);
+    background: var(--bg-secondary, #2a2a2a);
+  }
+
+  .vowel-voice-button:hover {
+    background: var(--bg-tertiary, #333);
+  }
+
+  .vowel-voice-button.idle svg {
+    color: var(--text-secondary, #aaa);
+  }
+
+  .vowel-voice-button.connecting {
+    border-color: var(--warning-color, #f0ad4e);
+  }
+
+  .vowel-voice-button.listening {
+    border-color: var(--success-color, #5cb85c);
+    background: rgba(92, 184, 92, 0.15);
+  }
+
+  .vowel-voice-button.thinking {
+    border-color: var(--warning-color, #f0ad4e);
+    background: rgba(240, 173, 78, 0.12);
+  }
+
+  .vowel-voice-button.tool-executing {
+    border-color: #e8873a;
+    background: rgba(232, 135, 58, 0.15);
+  }
+
+  .vowel-voice-button.speaking {
+    border-color: var(--primary-color, #6ab0f3);
+    background: rgba(106, 176, 243, 0.15);
+  }
+
+  .vowel-voice-button.active {
+    border-color: var(--primary-color, #6ab0f3);
+    background: rgba(106, 176, 243, 0.1);
+  }
+
+  .vowel-voice-button.error {
+    border-color: var(--error-color, #e06c75);
+    background: rgba(224, 108, 117, 0.15);
+  }
+
+  .vowel-status-indicator {
+    border-color: var(--bg-primary, #1a1a1a);
+  }
+}
+
+/* ==========================================================================
+   Disabled/Hidden States
+   ========================================================================== */
+
+.vowel-voice-button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vowel-voice-button.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   Microphone Permission Modal
+   ========================================================================== */
+
+.vowel-permission-modal.hidden {
+  display: none;
+}
+
+.vowel-permission-content {
+  width: min(360px, 92vw);
+  gap: 14px;
+}
+
+.vowel-permission-body {
+  color: var(--muted, var(--text-secondary, #666));
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vowel-permission-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Provider Configuration Panel Styles
+   ========================================================================== */
+
+.vowel-provider-section {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.vowel-provider-section:last-child {
+  border-bottom: none;
+}
+
+.vowel-provider-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary, #333);
+}
+
+.vowel-provider-description {
+  font-size: 13px;
+  color: var(--text-secondary, #666);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.vowel-auth-mode-group {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vowel-auth-mode-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.vowel-auth-mode-group input[type="radio"] {
+  cursor: pointer;
+}
+
+.vowel-form-group {
+  margin-bottom: 16px;
+}
+
+.vowel-form-group.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.vowel-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-primary, #333);
+}
+
+.vowel-form-group input[type="text"],
+.vowel-form-group input[type="password"] {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--bg-primary, #fff);
+  color: var(--text-primary, #333);
+  transition: border-color 0.2s ease;
+}
+
+.vowel-form-group input[type="text"]:focus,
+.vowel-form-group input[type="password"]:focus {
+  outline: none;
+  border-color: var(--primary-color, #4a90d9);
+}
+
+.vowel-help-text {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary, #666);
+  margin-top: 4px;
+}
+
+.vowel-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.vowel-form-actions .toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.vowel-form-actions .toggle input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.vowel-test-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 6px;
+  background: var(--bg-secondary, #f5f5f5);
+  color: var(--text-primary, #333);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vowel-test-btn:hover {
+  background: var(--bg-tertiary, #e8e8e8);
+}
+
+.vowel-test-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Test result messages */
+.vowel-test-result {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.vowel-test-result.success {
+  background: rgba(92, 184, 92, 0.1);
+  border: 1px solid var(--success-color, #5cb85c);
+  color: var(--success-color, #5cb85c);
+}
+
+.vowel-test-result.error {
+  background: rgba(217, 83, 79, 0.1);
+  border: 1px solid var(--error-color, #d9534f);
+  color: var(--error-color, #d9534f);
+}
+
+/* Dark theme for provider panel */
+@media (prefers-color-scheme: dark) {
+  .vowel-provider-section {
+    border-color: var(--border-color, #444);
+  }
+
+  .vowel-provider-title {
+    color: var(--text-primary, #eee);
+  }
+
+  .vowel-provider-description {
+    color: var(--text-secondary, #aaa);
+  }
+
+  .vowel-form-group label {
+    color: var(--text-primary, #eee);
+  }
+
+  .vowel-form-group input[type="text"],
+  .vowel-form-group input[type="password"] {
+    border-color: var(--border-color, #444);
+    background: var(--bg-secondary, #2a2a2a);
+    color: var(--text-primary, #eee);
+  }
+
+  .vowel-form-group input[type="text"]:focus,
+  .vowel-form-group input[type="password"]:focus {
+    border-color: var(--primary-color, #6ab0f3);
+  }
+
+  .vowel-help-text {
+    color: var(--text-secondary, #888);
+  }
+
+  .vowel-test-btn {
+    border-color: var(--border-color, #444);
+    background: var(--bg-secondary, #2a2a2a);
+    color: var(--text-primary, #eee);
+  }
+
+  .vowel-test-btn:hover {
+    background: var(--bg-tertiary, #333);
+  }
+}
+
+/* ==========================================================================
+   Keyboard Shortcut Indicator
+   ========================================================================== */
+
+.vowel-shortcut-hint {
+  font-size: 11px;
+  color: var(--text-tertiary, #999);
+  margin-left: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .vowel-shortcut-hint {
+    color: var(--text-tertiary, #666);
+  }
+}

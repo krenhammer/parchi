@@ -46,6 +46,7 @@ sidePanelProto.switchSettingsTab = function switchSettingsTab(
     this.renderOAuthProviderGrid?.();
     this.renderPaidModeProviderGrid?.();
     this.renderApiProviderGrid?.();
+    this.initVowelProviderSettings?.();
   }
   if (resolvedTab === 'model') {
     this.renderModelSelectorGrid?.();

@@ -27,3 +27,9 @@ import './chat/panel-workflows.js';
 import './status/panel-usage.js';
 import './settings/panel-usage.js';
 import './core/panel-view.js';
+
+// Vowel voice assistant integration
+import './vowel/vowel-client.js';
+import './vowel/vowel-state.js';
+import './vowel/vowel-composer-integration.js';
+import './vowel/vowel-provider-settings.js';

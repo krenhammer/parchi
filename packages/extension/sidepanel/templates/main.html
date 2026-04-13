@@ -221,6 +221,27 @@
                                             <rect x="4" y="4" width="16" height="16" rx="2" />
                                         </svg>
                                     </button>
+
+                                    <!-- Vowel Voice Button -->
+                                    <button
+                                        id="vowelToggleBtn"
+                                        class="vowel-voice-button idle"
+                                        title="Voice assistant (Ctrl+Shift+V)"
+                                        aria-label="Start voice session"
+                                        type="button"
+                                    >
+                                        <!-- Speaking person icon (voice/chat metaphor) -->
+                                        <svg class="vowel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <!-- Person silhouette -->
+                                            <circle cx="12" cy="8" r="3" />
+                                            <path d="M12 11v2" />
+                                            <path d="M12 14c-3 0-5.5 2-6 5h12c-.5-3-3-5-6-5z" />
+                                            <!-- Sound wave indicators for speaking/voice -->
+                                            <path d="M16 7c1.5 1 2 2.5 2 4s-.5 3-2 4" />
+                                            <path d="M19 5c2 2 3 4.5 3 7s-1 5-3 7" />
+                                        </svg>
+                                        <span class="vowel-status-indicator"></span>
+                                    </button>
                                 </div>
                             </div>
                             <div id="contextBar" class="context-bar" aria-hidden="true"></div>

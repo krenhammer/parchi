@@ -26,6 +26,45 @@
 
     <div class="settings-section-label">API Keys</div>
     <p class="settings-section-desc">Add your own API keys. Keys are stored locally and never sent to our servers.</p>
+    
+    <!-- Vowel Voice Provider - Collapsed Card -->
+    <div id="vowelProviderCard" class="provider-row dim" data-provider="vowel">
+        <span class="provider-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <!-- Speaking person icon -->
+                <circle cx="12" cy="8" r="3" />
+                <path d="M12 11v2" />
+                <path d="M12 14c-3 0-5.5 2-6 5h12c-.5-3-3-5-6-5z" />
+                <path d="M16 7c1.5 1 2 2.5 2 4s-.5 3-2 4" />
+                <path d="M19 5c2 2 3 4.5 3 7s-1 5-3 7" />
+            </svg>
+        </span>
+        <div class="provider-info">
+            <div class="provider-name">Vowel Voice</div>
+            <div class="provider-meta">Voice assistant for browser automation</div>
+        </div>
+        <button class="connect-btn" data-action="configure">Configure</button>
+    </div>
+    
+    <!-- Vowel Provider Inline Editor (hidden by default) -->
+    <div id="vowelProviderEditor" class="provider-inline-editor hidden">
+        <div class="form-group">
+            <label for="vowelApiKey">API Key / App ID</label>
+            <input type="password" id="vowelApiKey" placeholder="Enter your vowel API key or App ID..." />
+            <span class="vowel-help-text">Your vowel.to App ID or API key for self-hosted instances</span>
+        </div>
+        <div class="form-group" id="vowelBaseUrlGroup">
+            <label for="vowelBaseUrl">Base URL <span class="optional-badge">optional</span></label>
+            <input type="text" id="vowelBaseUrl" placeholder="wss://api.vowel.to" style="font-family: var(--font-mono); font-size: 12px;" />
+            <span class="vowel-help-text">Leave empty for default. Only needed for self-hosted instances.</span>
+        </div>
+        <div class="form-row">
+            <button id="vowelProviderSaveBtn" class="btn btn-primary" style="flex:1">Save</button>
+            <button id="vowelProviderCancelBtn" class="btn btn-secondary" style="flex:1">Cancel</button>
+        </div>
+        <div id="vowelTestResult" class="vowel-test-result hidden" style="margin-top: 12px;"></div>
+    </div>
+    
     <div id="apiProviderGrid" class="provider-row-list"></div>
     <div id="apiProviderEditor" class="provider-inline-editor hidden">
         <div class="form-group">

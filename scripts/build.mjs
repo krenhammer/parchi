@@ -21,6 +21,7 @@ const relayDistDir = path.join(rootDir, 'dist-relay');
 const cliDistDir = path.join(rootDir, 'dist-cli');
 const electronAgentDistDir = path.join(rootDir, 'dist-electron-agent');
 const extensionRoot = path.join(rootDir, 'packages', 'extension');
+const vowelClientRoot = path.join(rootDir, 'node_modules', '@vowel.to', 'client');
 // Alias workspace packages so esbuild inlines them instead of treating as external
 const workspaceAlias = {
   '@parchi/shared': path.join(rootDir, 'packages', 'shared', 'src', 'index.ts'),
@@ -97,6 +98,22 @@ const copyDirFiltered = (src, dest, filter) => {
   });
 };
 
+const copyVowelAudioWorklet = () => {
+  const candidates = [
+    path.join(vowelClientRoot, 'dist', 'client', 'audio-processor.worklet.js'),
+    path.join(vowelClientRoot, 'lib', 'vowel', 'managers', 'audio-processor.worklet.js'),
+  ];
+  const source = candidates.find((candidate) => fs.existsSync(candidate));
+
+  if (!source) {
+    throw new Error(
+      `Unable to find @vowel.to/client audio worklet. Checked: ${candidates.join(', ')}`
+    );
+  }
+
+  copyFile(source, path.join(distDir, 'audio-processor.worklet.js'));
+};
+
 const run = async () => {
   cleanDir(distDir);
   cleanDir(cliDistDir);
@@ -113,6 +130,7 @@ const run = async () => {
     entryPoints: [
       path.join(extensionRoot, 'background.ts'),
       path.join(extensionRoot, 'sidepanel', 'panel.ts'),
+      path.join(extensionRoot, 'sidepanel', 'microphone-permission.ts'),
       path.join(extensionRoot, 'offscreen', 'offscreen.ts'),
     ],
     outdir: distDir,
@@ -267,11 +285,16 @@ child.on('exit', (code) => process.exit(code ?? 0));
   ensureDir(path.dirname(manifestDest));
   fs.writeFileSync(manifestDest, JSON.stringify(manifestData, null, 2));
   copyFile(path.join(extensionRoot, 'sidepanel', 'panel.html'), path.join(distDir, 'sidepanel', 'panel.html'));
+  copyFile(
+    path.join(extensionRoot, 'sidepanel', 'microphone-permission.html'),
+    path.join(distDir, 'sidepanel', 'microphone-permission.html')
+  );
   copyFile(path.join(extensionRoot, 'sidepanel', 'panel.css'), path.join(distDir, 'sidepanel', 'panel.css'));
   copyDirFiltered(path.join(extensionRoot, 'sidepanel', 'styles'), path.join(distDir, 'sidepanel', 'styles'));
   copyDirFiltered(path.join(extensionRoot, 'sidepanel', 'templates'), path.join(distDir, 'sidepanel', 'templates'));
   copyFile(path.join(extensionRoot, 'offscreen', 'offscreen.html'), path.join(distDir, 'offscreen', 'offscreen.html'));
   copyDirFiltered(path.join(extensionRoot, 'icons'), path.join(distDir, 'icons'));
+  copyVowelAudioWorklet();
 };
 
 run().catch((error) => {
